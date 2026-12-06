@@ -12,7 +12,7 @@ export default function Guides() {
         {guides.map((g, i) => (
           <Reveal key={g.slug} delay={(i % 3) * 0.06} className={i === 0 ? 'md:col-span-2' : ''}>
             <Link to={`/sovety/${g.slug}`} className="group flex h-full min-h-72 flex-col rounded-[28px] bg-muted p-8 transition-colors hover:bg-foreground hover:text-background">
-              <span className="font-serif text-5xl italic text-gold">0{i + 1}</span>
+              <span className="font-serif text-5xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
               <span className="mt-auto pt-10 text-3xl font-semibold leading-tight tracking-tight text-balance">{g.title}</span>
               <span className="mt-3 text-sm leading-relaxed opacity-70">{g.lead}</span>
             </Link>

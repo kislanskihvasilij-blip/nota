@@ -47,7 +47,7 @@ export default function Home() {
         portrait={{ src: '/img/irina-sunset.webp', alt: 'Ирина Венза в чёрном платье в лучах заката', width: 1066, height: 1475 }}
         books={BOOKS}
         bookCard={{ href: '/aromaty', open: 'Открыть', close: 'Закрыть и показать следующий', folio: 'Nota' }}
-        letter={{ ...site.letter, stamp: 'Подобрать', postmark: 'Nota', seal: 'N', sealing: 'Письмо отправлено Ирине', counter: 'Запрос' }}
+        letter={{ ...site.letter, stamp: 'Подобрать', postmark: 'Nota', seal: 'N', sealing: 'Запрос для Ирины', counter: 'Запрос' }}
         socialLinks={[{ label: 'Telegram', href: CONTACTS.telegramUrl }, { label: 'MAX', href: CONTACTS.maxUrl }, { label: CONTACTS.phoneLabel, href: `tel:${CONTACTS.phone}` }]}
       />
 
@@ -59,9 +59,9 @@ export default function Home() {
               Ароматы, к которым <span className="font-serif italic font-medium text-gold">возвращаются</span>
             </h2>
           </div>
-          <div role="tablist" aria-label="Для кого" className="flex rounded-full bg-muted p-1">
+          <div role="group" aria-label="Для кого" className="flex rounded-full bg-muted p-1">
             {(['women', 'men'] as const).map(g => (
-              <button key={g} role="tab" aria-selected={gender === g} type="button" onClick={() => setGender(g)} className={cn('rounded-full px-5 py-2.5 text-sm font-semibold transition-colors', gender === g ? 'bg-foreground text-background' : 'text-foreground/60 hover:text-foreground')}>
+              <button key={g} aria-pressed={gender === g} type="button" onClick={() => setGender(g)} className={cn('rounded-full px-5 py-2.5 text-sm font-semibold transition-colors', gender === g ? 'bg-foreground text-background' : 'text-foreground/60 hover:text-foreground')}>
                 {g === 'women' ? 'Женские' : 'Мужские'}
               </button>
             ))}
@@ -117,11 +117,9 @@ export default function Home() {
         </Reveal>
         <ul className="mt-10 flex flex-wrap gap-3">
           {notes.map((n, i) => (
-            <Reveal key={n.slug} delay={i * 0.02}>
-              <li><Link to={`/noty/${n.slug}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-white/60 px-5 py-3 text-lg font-medium transition-colors hover:border-gold hover:bg-gold/10">
+            <li key={n.slug}><Reveal delay={i * 0.02}><Link to={`/noty/${n.slug}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-white/60 px-5 py-3 text-lg font-medium transition-colors hover:border-gold hover:bg-gold/10">
                 {n.name}<span className="text-xs text-muted-foreground">{n.tier}</span>
-              </Link></li>
-            </Reveal>
+              </Link></Reveal></li>
           ))}
         </ul>
       </section>
@@ -142,13 +140,11 @@ export default function Home() {
         <Reveal><Eyebrow>Как заказать</Eyebrow><h2 id="steps" className="mt-4 text-4xl font-semibold tracking-[-0.03em] md:text-6xl">Четыре шага до флакона</h2></Reveal>
         <ol className="mt-10 grid gap-4 md:grid-cols-4">
           {site.steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
-              <li className="flex h-full flex-col rounded-[24px] bg-muted p-6">
-                <span className="font-serif text-5xl italic text-gold">0{i + 1}</span>
+            <li key={s.title}><Reveal delay={i * 0.08} className="flex h-full flex-col rounded-[24px] bg-muted p-6">
+                <span className="font-serif text-5xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-8 text-xl font-semibold tracking-tight">{s.title}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-              </li>
-            </Reveal>
+              </Reveal></li>
           ))}
         </ol>
       </section>

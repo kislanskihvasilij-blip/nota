@@ -116,9 +116,9 @@ function buildPages(site, fragrances, notes, guides) {
     type: 'product',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'Product',
+      '@type': 'CreativeWork',
       name: f.name,
-      brand: { '@type': 'Brand', name: f.brand },
+      about: { '@type': 'Brand', name: f.brand },
       description: f.description,
       image: OG_IMAGE,
     },
