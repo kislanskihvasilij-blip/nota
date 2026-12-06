@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 456 236" role="img" aria-label="Nota Parfume">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8c6a2c"/><stop offset=".45" stop-color="#d8b15e"/><stop offset=".7" stop-color="#b48a3c"/><stop offset="1" stop-color="#8a6526"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <path d="M21 80Q27 72 35 74L34 198Q34 210 24 212L27 204Q29 200 28 194Z"/>
+    <path d="M34 74H52L130 206H112Z"/>
+    <path d="M118 76Q124 70 131 72L130 206H119Z"/>
+    <path d="M281 92L293 88V192Q294 204 310 202L314 206Q286 214 281 196Z"/>
+    <path d="M258 105H330V111H258Z"/>
+    <path d="M420 104Q428 100 434 102L433 206H421Z"/>
+    <path d="M250 50L256 61L250 72L244 61Z"/><path d="M271 66L275 72L271 78L267 72Z"/><path d="M241 80L244 85L241 90L238 85Z"/>
+  </g>
+  <g fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="10" d="M215 125C205 100 168 98 166 130C164 158 195 182 215 210C235 182 266 158 264 130C262 98 225 100 215 125Z"/>
+    <path stroke-width="9" d="M242 116C232 104 204 106 201 123C198 142 236 145 232 166C229 184 205 189 194 176"/>
+    <rect x="189" y="64" width="36" height="13" rx="2" stroke-width="3"/>
+    <path stroke-width="3" d="M192 84L222 89M197 92L219 96"/>
+    <ellipse cx="378" cy="170" rx="33" ry="35" stroke-width="11"/>
+    <path stroke-width="2.4" d="M120 262V240H130Q138 240 138 247Q138 254 130 254H120M152 262L162 240L172 262M156 254H168M188 262V240H198Q206 240 206 247Q206 254 198 254H188M198 254L207 262M222 262V240H238M222 251H235M254 240V255Q254 263 263 263Q272 263 272 255V240M288 262V240L299 258L310 240V262M342 240H326V262H342M326 251H339"/>
+  </g>
+</svg>

@@ -1,0 +1,88 @@
+# Decap CMS: правки сохраняются коммитами в GitHub, Vercel пересобирает сайт.
+backend:
+  name: github
+  repo: kislanskihvasilij-blip/nota
+  branch: main
+  # Вход через GitHub: нужен OAuth-прокси, его адрес указывается в base_url.
+locale: ru
+media_folder: public/img
+public_folder: /img
+
+collections:
+  - name: content
+    label: Контент
+    files:
+      - name: site
+        label: Тексты главной
+        file: src/content/site.json
+        fields:
+          - { name: seo, label: SEO, widget: object, fields: [ { name: title, label: Заголовок вкладки }, { name: description, label: Описание, widget: text } ] }
+          - { name: hero, label: Первый экран, widget: object, fields: [ { name: roles, label: Роли, widget: list }, { name: headline, label: Заголовок (строки), widget: list }, { name: description, label: Подзаголовок, widget: text } ] }
+          - { name: letter, label: Письмо-запрос, widget: object, fields: [ { name: eyebrow, label: Надпись }, { name: greeting, label: Обращение }, { name: messages, label: Фразы, widget: list } ] }
+          - { name: about, label: Об Ирине, widget: object, fields: [ { name: title, label: Заголовок }, { name: text, label: Абзацы, widget: list, field: { name: p, label: Абзац, widget: text } } ] }
+          - { name: steps, label: Шаги заказа, widget: list, fields: [ { name: title, label: Шаг }, { name: text, label: Текст, widget: text } ] }
+          - { name: faq, label: Вопросы, widget: list, fields: [ { name: q, label: Вопрос }, { name: a, label: Ответ, widget: text } ] }
+      - name: fragrances
+        label: Ароматы
+        file: src/content/fragrances.json
+        fields:
+          - name: items
+            label: Ароматы
+            widget: list
+            summary: '{{fields.brand}} {{fields.name}}'
+            fields:
+              - { name: slug, label: Адрес (латиница), pattern: ['^[a-z0-9-]+$', 'Только латиница, цифры и дефис'] }
+              - { name: name, label: Название }
+              - { name: brand, label: Бренд }
+              - { name: gender, label: Для кого, widget: select, options: [ { label: Для неё, value: women }, { label: Для него, value: men } ] }
+              - { name: family, label: Семейство }
+              - { name: tagline, label: Строка-крючок }
+              - { name: description, label: Описание, widget: text }
+              - { name: mood, label: Настроение, widget: list }
+              - { name: top, label: Верхние ноты, widget: list }
+              - { name: heart, label: Ноты сердца, widget: list }
+              - { name: base, label: Базовые ноты, widget: list }
+              - { name: whenToWear, label: Когда носить, widget: text }
+              - { name: pairsWith, label: С чем сочетать, widget: text }
+              - { name: volumes, label: Объёмы (мл), widget: list, field: { name: ml, label: мл, widget: number } }
+              - { name: accent, label: Цвет обложки, widget: color }
+      - name: combos
+        label: Сочетания
+        file: src/content/combos.json
+        fields:
+          - name: items
+            label: Сочетания
+            widget: list
+            summary: '{{fields.title}}'
+            fields: [ { name: title, label: Название }, { name: a, label: Аромат 1 (адрес) }, { name: b, label: Аромат 2 (адрес) }, { name: effect, label: Эффект, widget: text }, { name: howTo, label: Как наносить, widget: text } ]
+      - name: notes
+        label: Ноты
+        file: src/content/notes.json
+        fields:
+          - name: items
+            label: Ноты
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: slug, label: Адрес (латиница) }
+              - { name: name, label: Название }
+              - { name: family, label: Семейство, widget: select, options: [Цитрусовые, Цветочные, Древесные, Восточные, Гурманские, Зелёные, Мускусные] }
+              - { name: tier, label: Уровень, widget: select, options: [верхняя, сердечная, базовая] }
+              - { name: origin, label: Происхождение, widget: text }
+              - { name: smell, label: Как пахнет, widget: text }
+              - { name: character, label: Характер, widget: text }
+              - { name: pairsWith, label: Дружит с, widget: list }
+      - name: guides
+        label: Советы
+        file: src/content/guides.json
+        fields:
+          - name: items
+            label: Советы
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: slug, label: Адрес (латиница) }
+              - { name: title, label: Заголовок }
+              - { name: lead, label: Подзаголовок, widget: text }
+              - { name: sections, label: Разделы, widget: list, fields: [ { name: heading, label: Подзаголовок }, { name: text, label: Текст, widget: text } ] }
+              - { name: tips, label: Что стоит делать, widget: list }
