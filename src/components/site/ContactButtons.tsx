@@ -20,10 +20,10 @@ export function ContactButtons({ message, className, onSent }: { message?: strin
     const text = message ?? (channel === 'max' ? CONTACTS.phone : '')
     const copied = text ? await copyText(text) : false
     if (channel === 'tg') {
-      setNote(message ? (copied ? 'Текст заказа скопирован — вставьте его в чат с Ириной.' : 'Откройте чат и опишите заказ.') : '')
+      setNote(message ? (copied ? 'Текст сообщения скопирован — вставьте его в чат с Ириной.' : 'Откройте чат и напишите Ирине.') : '')
       window.open(CONTACTS.telegramUrl, '_blank', 'noopener,noreferrer')
     } else {
-      setNote(copied ? `${message ? 'Текст заказа' : 'Номер'} скопирован. В MAX найдите Ирину по номеру ${CONTACTS.phoneLabel}.` : `В MAX найдите Ирину по номеру ${CONTACTS.phoneLabel}.`)
+      setNote(copied ? `${message ? 'Текст сообщения' : 'Номер'} скопирован. В MAX найдите Ирину по номеру ${CONTACTS.phoneLabel}.` : `В MAX найдите Ирину по номеру ${CONTACTS.phoneLabel}.`)
       window.open(CONTACTS.maxUrl, '_blank', 'noopener,noreferrer')
     }
     onSent?.()

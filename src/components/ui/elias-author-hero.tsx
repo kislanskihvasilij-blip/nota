@@ -250,7 +250,7 @@ const InkButton = ({ label, icon = 'right', href = '/', className }: InkButtonPr
   const linkClick = useLinkClick()
   const Arrow = icon === 'up-right' ? ArrowUpRightIcon : ArrowRightIcon
   return (
-    <a href={href} className={cn('ea-cta', icon === 'up-right' && 'ea-cta-diagonal', className)} onClick={linkClick(href)}>
+    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel='noopener noreferrer' className={cn('ea-cta', icon === 'up-right' && 'ea-cta-diagonal', className)} onClick={linkClick(href)}>
       <span className='ea-cta-label'>{label}</span>
       <span aria-hidden className='ea-cta-mark'>
         <Arrow className='ea-cta-arrow ea-cta-arrow-out' strokeWidth={2} />

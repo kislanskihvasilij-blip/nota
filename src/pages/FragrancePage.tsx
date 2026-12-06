@@ -1,13 +1,11 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, ShoppingBag } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import { ContactButtons } from '@/components/site/ContactButtons'
 import { FragranceCover } from '@/components/site/FragranceCover'
 import { FragranceCard } from '@/components/site/FragranceCard'
 import { Eyebrow, Reveal } from '@/components/site/Reveal'
 import { combos, findFragrance, fragrances, noteByName } from '@/lib/content'
-import { useCart } from '@/lib/order'
 import { useMeta } from '@/lib/useMeta'
-import { cn } from '@/lib/utils'
 import NotFound from './NotFound'
 
 function NoteList({ title, items }: { title: string; items: string[] }) {
@@ -33,13 +31,9 @@ function NoteList({ title, items }: { title: string; items: string[] }) {
 export default function FragrancePage() {
   const { slug } = useParams()
   const f = findFragrance(slug)
-  const { add } = useCart()
-  const [ml, setMl] = useState<number | null>(null)
-  const [added, setAdded] = useState(false)
-  useMeta(f ? `${f.name} ${f.brand} — заказать у Ирины Вензы | Nota Parfume` : 'Аромат не найден', f?.description)
+  useMeta(f ? `${f.name} ${f.brand} — аромат, ноты и сочетания | Nota Parfume` : 'Аромат не найден', f?.description)
   if (!f) return <NotFound />
 
-  const volume = ml ?? f.volumes[0]
   const pairs = combos.filter(c => c.a === f.slug || c.b === f.slug)
   const similar = fragrances.filter(x => x.gender === f.gender && x.slug !== f.slug).slice(0, 3)
 
@@ -55,23 +49,8 @@ export default function FragrancePage() {
           <p className="mt-6 font-serif text-2xl italic text-gold">{f.tagline}</p>
           <p className="mt-4 text-lg leading-relaxed text-foreground/80 text-pretty">{f.description}</p>
 
-          <fieldset className="mt-8">
-            <legend className="text-sm font-semibold">Объём</legend>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {f.volumes.map(v => (
-                <button key={v} type="button" aria-pressed={volume === v} onClick={() => { setMl(v); setAdded(false) }} className={cn('min-w-20 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors', volume === v ? 'border-foreground bg-foreground text-background' : 'border-foreground/15 hover:border-foreground')}>
-                  {v} мл{v === f.volumes[f.volumes.length - 1] && v > 30 ? ' · флакон' : ''}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => { add(f.slug, volume); setAdded(true) }} className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-transform hover:scale-[1.03]">
-              {added ? <Check className="size-4" /> : <ShoppingBag className="size-4" />}{added ? 'Добавлено в заказ' : 'Добавить в заказ'}
-            </button>
-            {added && <Link to="/zakaz" className="text-sm font-semibold underline decoration-gold underline-offset-4">Перейти к заказу</Link>}
-          </div>
-          <p className="mt-3 text-sm text-muted-foreground">Стоимость и наличие Ирина подтвердит лично в мессенджере.</p>
+          <p className="mt-8 text-sm font-semibold">Хотите узнать больше об этом аромате?</p>
+          <ContactButtons className="mt-3" message={`Здравствуйте, Ирина! Расскажите, пожалуйста, об аромате ${f.brand} ${f.name}.`} />
         </Reveal>
       </div>
 

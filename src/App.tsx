@@ -10,7 +10,6 @@ const Notes = lazy(() => import('@/pages/Notes'))
 const NotePage = lazy(() => import('@/pages/NotePage'))
 const Guides = lazy(() => import('@/pages/Guides'))
 const GuidePage = lazy(() => import('@/pages/GuidePage'))
-const Order = lazy(() => import('@/pages/Order'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 
 export default function App() {
@@ -26,7 +25,6 @@ export default function App() {
           <Route path="noty/:slug" element={<NotePage />} />
           <Route path="sovety" element={<Guides />} />
           <Route path="sovety/:slug" element={<GuidePage />} />
-          <Route path="zakaz" element={<Order />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

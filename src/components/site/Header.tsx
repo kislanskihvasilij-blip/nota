@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, ShoppingBag, X } from 'lucide-react'
-import { useCart } from '@/lib/order'
+import { Menu, Send, X } from 'lucide-react'
+import { CONTACTS } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 export const NAV = [
@@ -12,7 +12,6 @@ export const NAV = [
 ]
 
 export function Header() {
-  const { count } = useCart()
   const [open, setOpen] = useState(false)
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -33,11 +32,10 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/zakaz" className="relative inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-transform hover:scale-[1.03]">
-            <ShoppingBag className="size-4" aria-hidden />
-            <span>Заказ</span>
-            {count > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] text-foreground" aria-label={`в заказе ${count}`}>{count}</span>}
-          </Link>
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-transform hover:scale-[1.03]">
+            <Send className="size-4" aria-hidden />
+            <span>Написать Ирине</span>
+          </a>
           <button type="button" className="grid size-10 place-items-center rounded-full bg-muted md:hidden" aria-expanded={open} aria-label={open ? 'Закрыть меню' : 'Открыть меню'} onClick={() => setOpen(o => !o)}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -48,7 +46,7 @@ export function Header() {
           {NAV.map(n => (
             <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)} className="border-b border-foreground/10 py-4 text-3xl font-semibold tracking-tight">{n.label}</NavLink>
           ))}
-          <NavLink to="/zakaz" onClick={() => setOpen(false)} className="py-4 text-3xl font-semibold tracking-tight text-gold">Оформить заказ</NavLink>
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="py-4 text-3xl font-semibold tracking-tight text-gold">Написать Ирине</a>
         </nav>
       )}
     </header>

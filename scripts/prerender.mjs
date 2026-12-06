@@ -107,17 +107,11 @@ function buildPages(site, fragrances, notes, guides) {
       description: 'Практические советы Ирины Вензы: как выбрать аромат, как его наносить и как сочетать ароматы в быту.',
       type: 'website',
     },
-    {
-      route: '/zakaz',
-      title: 'Заказать парфюм у Ирины Вензы — Nota Parfume',
-      description: 'Заказ оригинального парфюма и отливантов лично у Ирины Вензы. Напишите в Telegram или MAX, подберём аромат.',
-      type: 'website',
-    },
   ]
 
   const fragrancePages = fragrances.map((f) => ({
     route: `/aromaty/${f.slug}`,
-    title: `${f.name} ${f.brand} — заказать у Ирины Вензы | Nota Parfume`,
+    title: `${f.name} ${f.brand} — аромат, ноты и сочетания | Nota Parfume`,
     description: clip(f.description),
     type: 'product',
     jsonLd: {

@@ -13,7 +13,7 @@ export default function Catalog() {
   const list = fragrances.filter(f => filter === 'all' || f.gender === filter)
   return (
     <>
-      <PageHead eyebrow="Каталог" title={<>Десять ароматов, <span className="font-serif italic font-medium text-gold">которые носят</span></>} lead="Пять женских и пять мужских бестселлеров. Каждый можно взять отливантом на 5, 10 или 30 мл — или полным флаконом." />
+      <PageHead eyebrow="Каталог" title={<>Десять ароматов, <span className="font-serif italic font-medium text-gold">которые носят</span></>} lead="Пять женских и пять мужских бестселлеров: история каждого, пирамида нот, настроение и повод, чтобы его надеть." />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex gap-2" role="group" aria-label="Фильтр">
           {FILTERS.map(f => (

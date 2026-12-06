@@ -39,7 +39,7 @@ export default function Home() {
         onNavigate={navigate}
         brand={{ name: 'Nota Parfume', href: '/' }}
         navLinks={{ left: [{ label: 'Ароматы', href: '/aromaty' }, { label: 'Сочетания', href: '/sochetaniya' }], right: [{ label: 'Ноты', href: '/noty' }, { label: 'Советы', href: '/sovety' }] }}
-        navCta={{ label: 'Заказать', href: '/zakaz' }}
+        navCta={{ label: 'Написать', href: CONTACTS.telegramUrl }}
         navStatus={{ label: 'Принимаю заказы', detail: 'Telegram · MAX' }}
         name={{ first: 'Ирина', last: 'Венза' }}
         heading="Ирина Венза — заказ оригинального парфюма и подбор аромата"
@@ -72,13 +72,13 @@ export default function Home() {
             <Reveal key={f.slug} delay={i * 0.06}><FragranceCard f={f} badge={`№ ${i + 1}`} /></Reveal>
           ))}
           <Reveal delay={0.3}>
-            <Link to="/zakaz" className="group flex aspect-[4/3] flex-col justify-between rounded-[28px] bg-foreground p-8 text-background">
+            <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="group flex aspect-[4/3] flex-col justify-between rounded-[28px] bg-foreground p-8 text-background">
               <Plus className="size-8 text-gold-light transition-transform group-hover:rotate-90" aria-hidden />
               <div>
                 <p className="text-3xl font-semibold leading-tight tracking-tight">Не нашли свой?</p>
-                <p className="mt-2 text-background/70">Ирина привезёт любой оригинальный аромат или подберёт новый.</p>
+                <p className="mt-2 text-background/70">Напишите Ирине — она расскажет о любом оригинальном аромате или подберёт новый.</p>
               </div>
-            </Link>
+            </a>
           </Reveal>
         </div>
       </section>

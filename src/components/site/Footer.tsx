@@ -14,7 +14,7 @@ export function Footer() {
           <ContactButtons className="mt-8 [&_a]:border-background/20 [&_a:hover]:bg-background [&_a:hover]:text-foreground [&_p]:text-background/60" />
         </div>
         <nav aria-label="Карта сайта" className="grid content-start gap-3 text-background/70">
-          {[...NAV, { to: '/zakaz', label: 'Заказ' }].map(n => <Link key={n.to} to={n.to} className="w-fit hover:text-background">{n.label}</Link>)}
+          {NAV.map(n => <Link key={n.to} to={n.to} className="w-fit hover:text-background">{n.label}</Link>)}
         </nav>
         <figure className="w-36">
           <img src="/img/qr-telegram.png" alt={`QR-код Telegram @${CONTACTS.telegram}`} width={160} height={160} loading="lazy" className="rounded-2xl bg-white p-1" />
